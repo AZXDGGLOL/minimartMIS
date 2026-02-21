@@ -1,24 +1,29 @@
-﻿namespace minimartMIS
-{
-    partial class frmCategory
-    {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+﻿using System.Drawing.Printing;
+using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
+using Font = System.Drawing.Font;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+namespace minimartMIS
+{
+        partial class frmCategory
         {
-            if (disposing && (components != null))
+            /// <summary>
+            /// Required designer variable.
+            /// </summary>
+            private System.ComponentModel.IContainer components = null;
+
+            /// <summary>
+            /// Clean up any resources being used.
+            /// </summary>
+            /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+            protected override void Dispose(bool disposing)
             {
-                components.Dispose();
+                if (disposing && (components != null))
+                {
+                    components.Dispose();
+                }
+                base.Dispose(disposing);
             }
-            base.Dispose(disposing);
-        }
 
         #region Windows Form Designer generated code
 
@@ -31,72 +36,78 @@
             dgvCategory = new DataGridView();
             label1 = new Label();
             txtSearch = new TextBox();
-            btnAdd = new Button();
+            btnInsert = new Button();
             btnDelete = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
             // 
             // dgvCategory
             // 
+            dgvCategory.AllowUserToAddRows = false;
+            dgvCategory.AllowUserToDeleteRows = false;
             dgvCategory.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvCategory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             dgvCategory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategory.Location = new Point(12, 58);
+            dgvCategory.Location = new Point(31, 130);
             dgvCategory.Name = "dgvCategory";
+            dgvCategory.ReadOnly = true;
             dgvCategory.RowHeadersWidth = 51;
             dgvCategory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCategory.Size = new Size(776, 380);
-            dgvCategory.TabIndex = 1;
-            dgvCategory.CellMouseDoubleClick += dgvCategory_CellMouseDoubleClick;
+            dgvCategory.Size = new Size(796, 407);
+            dgvCategory.TabIndex = 0;
+            dgvCategory.CellDoubleClick += dgvCategory_CellDoubleClick;
             dgvCategory.CellMouseUp += dgvCategory_CellMouseUp;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 18);
+            label1.Location = new Point(73, 70);
             label1.Name = "label1";
-            label1.Size = new Size(93, 20);
-            label1.TabIndex = 2;
+            label1.Size = new Size(124, 28);
+            label1.TabIndex = 1;
             label1.Text = "ค้นหาหมวดหมู่";
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(112, 11);
+            txtSearch.Location = new Point(203, 67);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(428, 27);
-            txtSearch.TabIndex = 3;
-            txtSearch.TextChanged += btnSearch_TextChanged;
+            txtSearch.Size = new Size(319, 34);
+            txtSearch.TabIndex = 2;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
-            // btnAdd
+            // btnInsert
             // 
-            btnAdd.Location = new Point(563, 9);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 29);
-            btnAdd.TabIndex = 4;
-            btnAdd.Text = "เพิ่ม";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
+            btnInsert.Location = new Point(559, 62);
+            btnInsert.Name = "btnInsert";
+            btnInsert.Size = new Size(117, 36);
+            btnInsert.TabIndex = 4;
+            btnInsert.Text = "เพิ่ม";
+            btnInsert.UseVisualStyleBackColor = true;
+            btnInsert.Click += btnInsert_Click;
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(678, 9);
+            btnDelete.Location = new Point(720, 63);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
-            btnDelete.TabIndex = 5;
+            btnDelete.Size = new Size(85, 36);
+            btnDelete.TabIndex = 4;
             btnDelete.Text = "ลบ";
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
             // frmCategory
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.PaleGreen;
-            ClientSize = new Size(800, 450);
+            BackColor = Color.FromArgb(192, 255, 192);
+            ClientSize = new Size(850, 558);
             Controls.Add(btnDelete);
-            Controls.Add(btnAdd);
+            Controls.Add(btnInsert);
             Controls.Add(txtSearch);
             Controls.Add(label1);
             Controls.Add(dgvCategory);
+            Font = new Font("Segoe UI", 12F);
+            Margin = new Padding(4);
             Name = "frmCategory";
             Text = "frmCategory";
             Load += frmCategory_Load;
@@ -108,9 +119,10 @@
         #endregion
 
         private DataGridView dgvCategory;
-        private Label label1;
-        private TextBox txtSearch;
-        private Button btnAdd;
-        private Button btnDelete;
+            private Label label1;
+            private TextBox txtSearch;
+            private Button btnInsert;
+            private Button btnDelete;
+        }
     }
 }

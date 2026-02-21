@@ -10,7 +10,7 @@ namespace minimartMIS
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new startup()); // start FormLogin instead of FomPOS
+            Application.Run(new frmminimart()); // start FormLogin instead of FomPOS
         }
     }
 }

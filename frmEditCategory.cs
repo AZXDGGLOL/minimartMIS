@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace minimartMIS
+namespace MinimartMIS
 {
     public partial class frmEditCategory : Form
     {
@@ -17,11 +17,15 @@ namespace minimartMIS
         {
             InitializeComponent();
         }
-
+        SqlConnection? conn;
+        public int CategoryID { get; set; }
+        public string CategoryName { get; set; }
+        public string Description { get; set; }
+        public string Status { get; set; }
         private void frmEditCategory_Load(object sender, EventArgs e)
         {
             conn = connectDB.ConnectMinimart();
-
+            //นำข้อมูลเริ่มต้นที่ส่งมาจากฟอร์มหลักมาแสดง
             txtCategoryID.Text = CategoryID.ToString();
             txtCategoryName.Text = CategoryName;
             txtDescription.Text = Description;
@@ -29,36 +33,66 @@ namespace minimartMIS
             txtCategoryID.Enabled = false;
             txtCategoryName.Focus();
         }
-        SqlConnection? conn;
 
-        private void btnclear_Click(object sender, EventArgs e)
+        private void btnClear_Click(object sender, EventArgs e)
         {
-            if (Status == "insert") { }
+            txtCategoryID.Text = CategoryID.ToString();
+            txtCategoryName.Text = CategoryName;
+            txtDescription.Text = Description;
         }
 
-        public int CategoryID { get; set; }
-        public string CategoryName { get; set; }
-        public string Description { get; set; }
-        public string Status { get; set; }
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (Status == "Insert")
+            {
+                InsertData();
+            }
+            else if (Status == "Update")
+            {
+                UpdateData();
+            }
+        }
+
+        private void UpdateData()
+        {
+            string sql = "Update Categories set CategoryName =@CategoryName,"
+                       + " Description = @Description "
+                       + " Where categoryID = @CategoryID";
+            SqlCommand cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@CategoryName", txtCategoryName.Text.Trim());
+            cmd.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
+            cmd.Parameters.AddWithValue("@CategoryID", Convert.ToInt32(txtCategoryID.Text.Trim()));
+            if (conn.State != ConnectionState.Open)
+            {
+                conn.Open();
+            }
+            int row = cmd.ExecuteNonQuery();
+            if (row > 0)
+            {
+                MessageBox.Show("ปรับปรุงข้อมูลเรียบร้อยแล้ว");
+            }
+            else
+            {
+                MessageBox.Show("ไม่สามารถปรับปรุงข้อมูลได้");
+            }
+            this.Close();
+        }
 
         private void InsertData()
         {
-            string sql = "Update Categories set CategoryName =@CategoryName,"
-                        + " Description = @Description "
-                        + " where CategoryID = @CategoryID ";
-            SqlCommand cmd = new SqlCommand("INSERT INTO tblCategory (CategoryName, Description) VALUES (@CategoryName, @Description)", conn);
+            string sql = "INSERT INTO Categories (CategoryName, Description) "
+                       + "VALUES (@CategoryName, @Description)";
+            SqlCommand cmd = new SqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@CategoryName", txtCategoryName.Text.Trim());
             cmd.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
-            cmd.ExecuteNonQuery();
-
-            if (conn.State != ConnectionState.Open) {
+            if (conn.State != ConnectionState.Open)
+            {
                 conn.Open();
             }
             int row = cmd.ExecuteNonQuery();
             if (row > 0)
             {
                 MessageBox.Show("เพิ่มข้อมูลเรียบร้อยแล้ว");
-
             }
             else
             {
@@ -66,4 +100,5 @@ namespace minimartMIS
             }
             this.Close();
         }
-    } }
+    }
+}

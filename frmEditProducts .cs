@@ -134,7 +134,7 @@ namespace minimartMIS
                 catch (Exception ex)
                 {
                     string msg = ex.Message;
-                    MessageBox.Show(msg, "เกิดข ้อผิดพลาด");
+                    MessageBox.Show(msg, "เกิดข้อผิดพลาด");
                 }
                 conn.Close(); //ปิดการเชอื่ มตอ่ 
             }
@@ -142,23 +142,23 @@ namespace minimartMIS
         private bool checkInputData() { 
     if (txtProductID.Text.Trim()=="") 
     { 
-    MessageBox.Show("รหัสสนิ คา้ตอ้ งไมเ่ ป็นทวี่ า่ ง", "เกิดข ้อผิดพลาด");  return false; 
+    MessageBox.Show("รหัสสินค้าต้องไม่เป็นที่ว่าง", "เกิดข้อผิดพลาด");  return false; 
     } 
     if (txtProductName.Text.Trim() == "") 
      { 
-    MessageBox.Show("ชอื่ สนิ คา้ตอ้ งไมเ่ ป็นทวี่ ่าง", "เกิดข ้อผิดพลาด");  return false; 
+    MessageBox.Show("ชื่อสินค้าต้องไม่เป็นที่ว่าง", "เกิดข้อผิดพลาด");  return false; 
     }
     //ตรวจสอบราคากรอกเป็นตัวเลขหรือไม่ 
     double x = 0.00;
     if (!double.TryParse(txtUnitPrice.Text, out x))
     {
-    MessageBox.Show("ราคาสนิ คา้ผดิ พลาด", "เกิดข ้อผิดพลาด"); return false;
+    MessageBox.Show("ราคาสินค้าผิดพลาด", "เกิดข้อผิดพลาด"); return false;
     }
     //ตรวจสอบจ านวนว่าเป็นจ านวนเต็มหรือไม่ 
     int y = 0;
     if (!int.TryParse(txtUnitsInStock.Text, out y))
     {
-        MessageBox.Show("จ านวนสนิ คา้ผดิ พลาด", "เกิดข ้อผิดพลาด"); return false;
+        MessageBox.Show("จำนวนสินค้าผิดพลาด", "เกิดข้อผิดพลาด"); return false;
     }
     return true; 
    }  } 

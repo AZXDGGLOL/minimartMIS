@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace minimartMIS
 {
-    public partial class frmEditemployee : Form
+    public partial class frmeditemployee : Form
     {
-        public frmEditemployee()
+        public frmeditemployee()
         {
             InitializeComponent();
         }

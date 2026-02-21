@@ -14,3 +14,6 @@ using System.Diagnostics.CodeAnalysis;
 [assembly: SuppressMessage("WinForms Security", "WFO1000:Missing code serialization configuration for property content", Justification = "<Pending>", Scope = "member", Target = "~P:minimartMIS.FomPOS.empName")]
 [assembly: SuppressMessage("WinForms Security", "WFO1000:Missing code serialization configuration for property content", Justification = "<Pending>", Scope = "member", Target = "~P:minimartMIS.FomPOS.position")]
 [assembly: SuppressMessage("WinForms Security", "WFO1000:Missing code serialization configuration for property content", Justification = "<Pending>", Scope = "member", Target = "~P:minimartMIS.FomPOS.userName")]
+[assembly: SuppressMessage("WinForms Security", "WFO1000:Missing code serialization configuration for property content", Justification = "<Pending>", Scope = "member", Target = "~P:minimartMIS.login.EmployeeName")]
+[assembly: SuppressMessage("WinForms Security", "WFO1000:Missing code serialization configuration for property content", Justification = "<Pending>", Scope = "member", Target = "~P:minimartMIS.login.EmployeeID")]
+[assembly: SuppressMessage("WinForms Security", "WFO1000:Missing code serialization configuration for property content", Justification = "<Pending>", Scope = "member", Target = "~P:minimartMIS.login.Position")]

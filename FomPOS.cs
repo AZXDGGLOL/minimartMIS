@@ -85,7 +85,8 @@ namespace minimartMIS
                 + " Where EmployeeID = @EmployeeID";
                 SqlCommand comm = new SqlCommand(sql, conn);
                 comm.Parameters.AddWithValue("@EmployeeID", txtEmployeeID.Text);
-                conn.Open();
+                if (conn.State == ConnectionState.Closed)
+                    conn.Open();
                 SqlDataReader dr = comm.ExecuteReader();
                 if (dr.HasRows)
                 {
